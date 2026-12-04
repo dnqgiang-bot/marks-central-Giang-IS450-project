@@ -2,6 +2,7 @@ import os
 from getpass import getpass
 from dotenv import load_dotenv
 
+# Setup admin credentials if .env file does not exist, and handle admin login
 def setup_admin():
     if not os.path.exists(".env"):
         username = input("Create admin username: ")
@@ -9,6 +10,7 @@ def setup_admin():
         with open(".env", "w") as file:
             file.write(f"ADMIN_USERNAME={username}\nADMIN_PASSWORD={password}\n")
 
+# Handle admin login by checking credentials against the .env file
 def admin_login():
     load_dotenv()
     admin_username = os.getenv("ADMIN_USERNAME")

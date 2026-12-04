@@ -1,54 +1,65 @@
 import statistics
-from data_handler import load_data, save_data
+from data_handler import save_students
 
-def enter_marks(students):
-    #keep asking for student name, error if blank
-    while True:
-        name = input("\nEnter student name: ").strip()
-        
-        if name:
-            break
+def enter_marks(assignments, records):
+    name = input("\nEnter student name: ").strip()
 
-        print("Student name cannot be blank. Please try again.")
+    while not name:
+        print("Student name cannot be blank.")
+        name = input("Enter student name: ").strip()
     
-    #keep asking for student name, error if blank and non-numeric marks
-    while True:
-        marks_input = input("Enter marks separated by spaces: ").strip()
+    # store student name input in record{} -> record = {"Student Name": Giang}
+    record = {"Student Name": name}
 
-        if not marks_input:
-            print("Marks cannot be blank. Please try again.")
-            continue
+    for assignment in assignments:
+        while True:
+            mark_text = input(f"Enter mark for {assignment}: ").strip()
 
-        try:
-            marks = [float(mark) for mark in marks_input.split()]
-        except ValueError:
-            print("Please enter numbers only, separated by spaces.")
-            continue
+            if not mark_text:
+                print("Mark cannot be blank.")
+                continue
 
-        break
-        
-    # Add the student and their marks to the dictionary and save the data
-    students[name] = [float(mark) for mark in marks]
-        
-    #save the data to the file
-    save_data(students)
-    print(f"Marks entered for {name}.\n")
+            try:
+                # store the mark input in record{} -> record = {"Student Name": Giang, "Quiz 1": 90}
+                record[assignment] = float(mark_text)
+                break
+            except ValueError:
+                print("Please enter a number.")
 
-def remove_student(students):
-    name = input("\nEnter student name to remove: ")
-    if name in students:
-        del students[name]
-        save_data(students)
-        print(f"\n{name} has been removed from the system.\n")
+    # An existing name replaces that student's previous row.
+    records[name] = record # -> records = {"Giang": {"Student Name": "Giang", "Quiz 1": 90}
+    save_students(assignments, records)
+
+    print(f"Marks saved for {name}.\n")
+
+
+def remove_student(assignments, records):
+    name = input("\nEnter student name to remove: ").strip()
+
+    if name in records:
+        del records[name]
+        save_students(assignments, records)
+        print(f"\n{name} has been removed.\n")
     else:
-        print("\nStudent not found!\n")
+        print("\nStudent not found.\n")
 
-def calculate_average(students):
-    if not students:
-        print("\nNo students in the system.\n")
+def calculate_average(assignments, records):
+    if not records:
+        print("\nNo students in the file.\n")
         return
-    
-    for name, marks in students.items():
-        avg = statistics.mean(marks)
-        print(f"\n{name}'s average marks: {avg:.2f}")
+
+    for name, record in records.items():
+        marks = []
+
+        for assignment in assignments:
+            mark_text = str(record.get(assignment, "")).strip()
+            if mark_text:
+                marks.append(float(mark_text))
+
+        if marks:
+            average = statistics.mean(marks)
+            print(f"\n{name}'s average marks: {average:.2f}")
+        else:
+            print(f"\nNo marks recorded for {name}.")
+
     print()
