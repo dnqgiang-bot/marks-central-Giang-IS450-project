@@ -91,7 +91,7 @@ def assignments_analysis(assignments, records):
         print("\nNo students in the file.\n")
         return
 
-    print("\nClass Analysis:")
+    print("\nAssignment Analysis:")
     
     for assignment in assignments:
         assignment_marks = []
