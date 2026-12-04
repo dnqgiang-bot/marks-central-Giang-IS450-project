@@ -1,6 +1,6 @@
 from admin import setup_admin, admin_login
 from data_handler import load_students, create_students_file, save_students
-from student_operations import enter_marks, remove_student, calculate_average
+from student_operations import enter_marks, remove_student, calculate_average, assignments_analysis
 
 #ask user for assignment names and return a list of assignment names
 def get_assignment_names():
@@ -39,8 +39,9 @@ def main():
     while True:
         print("1. Enter Marks")
         print("2. Remove Student")
-        print("3. Calculate Average Marks")
-        print("4. Exit")
+        print("3. Class Analysis")
+        print("4. Assignments Analysis")
+        print("5. Exit")
         choice = input("Choose an option: ")
         
         if choice == "1":
@@ -50,6 +51,8 @@ def main():
         elif choice == "3":
             calculate_average(assignments, students)
         elif choice == "4":
+            assignments_analysis(assignments, students)
+        elif choice == "5":
             print("Exiting...\n")
             break
         else:
