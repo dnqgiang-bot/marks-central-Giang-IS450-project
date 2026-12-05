@@ -17,10 +17,14 @@ Marks Central is a simple student grading and analysis system developed using Py
 
 ## Improvements
 1. Input Validation: Add validation messages for blank studeny't name and blank or nonnumeric marks to help prevent data-entry errors.
+
 2. Add Assignment Names and Update Student Records: Prompt users to enter assignment names and save them as column headers in the CSV file. If a student’s name already exists, replace their previous marks record with the new entry.
+- Why I changed: I chose CSV instead of JSON because CSV files are easier to view in spreadsheet programs. Saving assignment names as column headers also gives every student record the same structure, with a consistent column for each assignment
+
 3. Adding:
 -  Assignment Analysis: For each assignment, shows the average, minimum, maximum, and the number and percentage of students below that assignment's average
 - Class Results: Add class-level analysis to the existing calculate_average() function. Prints each student's average, the class average, the number and percentage of passing and failing students (the pass mark is 60), and a message for any student with no marks recorded.
+- Why I changed: Since student records are already saved in the CSV file, I focused on analyzing class and assignment performance instead of adding more fields, such as letter grades and ranks, to the file. Similar to Canvas, the program will show how many students, % scored below each assignment’s average. It will also display individual student averages, class average, and pass/fail results. These are analysis results, not student records, so they will be displayed by the program rather than saved to the CSV file.
 
 ## Installation
 1. Download the project: on this repository's GitHub page, click the green Code button, then Download ZIP
